@@ -16,7 +16,19 @@ class UIBasePropSetting(ExtendedBaseSettings):
 
     static_path: str = "./git_ignore_folder/static"
 
-    trace_folder: str = "./traces"
+    trace_folder: str = "./git_ignore_folder/traces"
+
+    upload_folder: str = "./git_ignore_folder/uploads"
+
+    server_host: str = "127.0.0.1"
+
+    server_auth_token: str = ""
+
+    cors_allowed_origins: list[str] = []
+
+    max_upload_mb: int = 20
+
+    load_legacy_pickle_traces: bool = False
 
     enable_cache: bool = True
 

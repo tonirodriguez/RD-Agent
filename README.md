@@ -31,6 +31,10 @@
 # 📰 News
 | 🗞️ News        | 📝 Description                 |
 | --            | ------      |
+| [Agent² RL-Bench Preprint](https://arxiv.org/abs/2604.10547) | A benchmark for evaluating LLM agents on end-to-end post-training engineering. See the [project page](https://wanyichen06.github.io/agent2-rlbench/) and [code](rdagent/scenarios/rl/autorl_bench/README.md). |
+| ICML 2026 Acceptance | We are thrilled to announce that our paper [FT-Dojo: Towards Autonomous LLM Fine-Tuning with Language Agents](https://arxiv.org/abs/2603.01712) has been accepted to ICML 2026. The FT-Agent implementation is available in the [LLM fine-tuning guide](rdagent/app/finetune/llm/README.md). |
+| ACL 2026 Findings Acceptance | We are thrilled to announce that our paper [Reasoning as Gradient](https://arxiv.org/abs/2603.01692) has been accepted to ACL 2026 Findings. Execution traces are available at [Gome GPT-5 Traces](https://huggingface.co/datasets/amstrongzyf/Gome-GPT5-Traces) |
+| Web UI Release | We release a new frontend that can be built and served by `rdagent server_ui` for real-time interaction and trace viewing, currently excluding the `data_science` scenario. |
 | NeurIPS 2025 Acceptance | We are thrilled to announce that our paper [R&D-Agent-Quant](https://arxiv.org/abs/2505.15155) has been accepted to NeurIPS 2025 | 
 | [Technical Report Release](#overall-technical-report) | Overall framework description and results on MLE-bench | 
 | [R&D-Agent-Quant Release](#deep-application-in-diverse-scenarios) | Apply R&D-Agent to quant trading | 
@@ -42,6 +46,17 @@
 | Official Discord release  | We launch our first chatting channel in Discord (🗪[![Chat](https://img.shields.io/badge/chat-discord-blue)](https://discord.gg/ybQ97B6Jjy)) |
 | First release | **R&D-Agent** is released on GitHub |
 
+
+# 🧪 Agent² RL-Bench
+
+<p align="center">
+  <a href="https://wanyichen06.github.io/agent2-rlbench/"><b>Project Page</b></a> ·
+  <a href="https://arxiv.org/abs/2604.10547"><b>Paper</b></a> ·
+  <a href="rdagent/scenarios/rl/autorl_bench/README.md"><b>Code & Quick Start</b></a> ·
+  <a href="https://www.microsoft.com/en-us/research/publication/agent2-rl-bench-can-llm-agents-engineer-agentic-rl-post-training/"><b>Microsoft Research</b></a>
+</p>
+
+**Agent² RL-Bench** evaluates whether LLM agents can autonomously engineer end-to-end post-training pipelines, spanning static optimization and stateful online RL.
 
 
 # 🏆 The Best Machine Learning Engineering Agent!
@@ -99,6 +114,7 @@ R&D is a very general scenario. The advent of R&D-Agent can be your
 - 🤖 **Data Mining Agent:** Iteratively proposing data & models ([🎥Demo Video 1](https://rdagent.azurewebsites.net/model_loop)|[▶️YouTube](https://www.youtube.com/watch?v=dm0dWL49Bc0&t=104s)) ([🎥Demo Video 2](https://rdagent.azurewebsites.net/dmm)|[▶️YouTube](https://www.youtube.com/watch?v=VIaSTZuoZg4))  and implementing them by gaining knowledge from data.
 - 🦾 **Research Copilot:** Auto read research papers ([🎥Demo Video](https://rdagent.azurewebsites.net/report_model)|[▶️YouTube](https://www.youtube.com/watch?v=BiA2SfdKQ7o)) / financial reports ([🎥Demo Video](https://rdagent.azurewebsites.net/report_factor)|[▶️YouTube](https://www.youtube.com/watch?v=ECLTXVcSx-c)) and implement model structures or building datasets.
 - 🤖 **Kaggle Agent:** Auto Model Tuning and Feature Engineering([🎥Demo Video Coming Soon...]()) and implementing them to achieve more in competitions.
+- 🧪 **FT-Agent:** Autonomous LLM fine-tuning for benchmark-driven domain adaptation. See the [LLM fine-tuning guide](rdagent/app/finetune/llm/README.md).
 - ...
 
 You can click the links above to view the demo. We're continuously adding more methods and scenarios to the project to enhance your R&D processes and boost productivity. 
@@ -336,22 +352,128 @@ The **[🖥️ Live Demo](https://rdagent.azurewebsites.net/)** is implemented b
   rdagent data_science --competition tabular-playground-series-dec-2021
   ```
 
+- Run **FT-Agent for Autonomous LLM Fine-Tuning**: an ICML 2026 LLM fine-tuning scenario for benchmark-driven data processing, training, evaluation, and feedback-guided refinement.
+  ```bash
+  # See the full setup, benchmark descriptions, dataset notes, and examples:
+  # rdagent/app/finetune/llm/README.md
+  # Configure FT_TARGET_BENCHMARK and FT_BENCHMARK_DESCRIPTION before running.
+  rdagent llm_finetune --base-model Qwen/Qwen2.5-7B-Instruct
+  ```
+
 ### 🖥️ Monitor the Application Results
-- You can run the following command for our demo program to see the run logs.
+#### Streamlit UI
 
-  ```sh
-  rdagent ui --port 19899 --log-dir <your log folder like "log/"> --data-science
-  ```
+Use the Streamlit UI to view run logs, especially for the `data_science` scenario.
 
-- About the `data_science` parameter: If you want to see the logs of the data science scenario, set the `data_science` parameter to `True`; otherwise set it to `False`.
- 
-- Although port 19899 is not commonly used, but before you run this demo, you need to check if port 19899 is occupied. If it is, please change it to another port that is not occupied.
+```sh
+rdagent ui --port 19899 --log-dir <your log folder like "log/"> --data-science
+```
 
-  You can check if a port is occupied by running the following command.
+About the `data_science` parameter: If you want to see the logs of the data science scenario, set the `data_science` parameter to `True`; otherwise set it to `False`.
 
-  ```sh
-  rdagent health_check --no-check-env --no-check-docker
-  ```
+#### Web UI
+
+We also provide a separate web frontend in `web/` for the Flask backend started by `server_ui`.
+
+**NOTE:** This web UI is different from `rdagent ui`. The current web UI does not support the `data_science` scenario yet. For the `data_science` scenario, please continue to use `rdagent ui --data-science`.
+
+```sh
+cd web
+npm install
+```
+
+To build the frontend for the Flask backend, generate the static assets into the default directory used by `server_ui`:
+
+```sh
+cd web
+npm run build:flask
+```
+
+By default, `server_ui` serves static files from `./git_ignore_folder/static`. If you need a different location, set the `UI_STATIC_PATH` environment variable before starting the backend.
+
+Start the Flask backend and serve the built frontend together with the real-time APIs:
+
+```sh
+export UI_SERVER_AUTH_TOKEN='<a-long-random-token>'
+rdagent server_ui --port 19899
+```
+
+After that, open `http://127.0.0.1:19899/?token=<a-long-random-token>` once in your browser.
+
+##### Web UI security and remote access
+
+The Flask backend listens on `127.0.0.1` by default. All API access requires authentication, including localhost: a malicious website can send requests to a browser's local services. Configure a long, random `UI_SERVER_AUTH_TOKEN` before starting the server (for example, generate one with `python -c 'import secrets; print(secrets.token_urlsafe(32))'`).
+
+To access the Web UI from another machine, explicitly bind it to a non-local address and configure an authentication token:
+
+```sh
+export UI_SERVER_AUTH_TOKEN='<a-long-random-token>'
+rdagent server_ui --port 19899 --host 0.0.0.0
+```
+
+Then open the following URL once to establish an authenticated browser session:
+
+```text
+http://<server-host>:19899/?token=<a-long-random-token>
+```
+
+The server removes the token from the address bar by redirecting to `/` and stores it in an HTTP-only, same-site cookie. API clients can instead send it in the request header:
+
+```text
+Authorization: Bearer <a-long-random-token>
+```
+
+The server refuses to start unless `UI_SERVER_AUTH_TOKEN` is set, even on localhost. When exposing it outside a trusted development machine, put it behind an HTTPS reverse proxy and avoid recording token-bearing query strings in proxy logs. The `--host` option controls the address when the server is started through the CLI; `UI_SERVER_HOST` is the corresponding default for direct use of the backend entry point.
+
+Cross-origin browser access is disabled by default. If the frontend and backend are served from different origins, configure an explicit JSON allowlist rather than enabling every origin:
+
+```sh
+export UI_CORS_ALLOWED_ORIGINS='["https://ui.example.com"]'
+```
+
+Origins must be exact HTTP(S) origins, including any non-default port; wildcards and URL paths are rejected. The server validates request origins before executing API handlers. Cookie-authenticated POSTs require a same-origin or allowlisted `Origin` (or `Referer` when `Origin` is absent). Requests with missing provenance are rejected. Non-browser clients and internal trace publishers must send a Bearer token. Cross-origin clients must authenticate as well; CORS permission does not grant API access. When a reverse proxy changes the backend's host or scheme, add the exact browser-facing origin to the allowlist; arbitrary forwarded headers are not trusted.
+
+The Web UI starts tasks that generate and execute code. Treat authenticated access as trusted operator access, and run workers in an isolated, least-privileged environment with restricted network egress and no host credentials or Docker socket exposed to generated code.
+
+##### Web UI storage and compatibility settings
+
+The Flask backend uses the following environment variables. Uploaded input files are deliberately kept outside the trace directory so that they cannot be discovered and deserialized as persisted traces.
+
+| Environment variable | Default | Description |
+| --- | --- | --- |
+| `UI_STATIC_PATH` | `./git_ignore_folder/static` | Directory containing the built Web UI assets. |
+| `UI_TRACE_FOLDER` | `./git_ignore_folder/traces` | Directory containing generated trace data and process logs. |
+| `UI_UPLOAD_FOLDER` | `./git_ignore_folder/uploads` | Isolated directory for uploaded input files. Mount, back up, and clean it separately from the trace directory. |
+| `UI_SERVER_HOST` | `127.0.0.1` | Default host used by the backend entry point. Use `server_ui --host` when starting it through the CLI. |
+| `UI_SERVER_AUTH_TOKEN` | empty | Bearer/cookie authentication token. Required for all bindings, including localhost. |
+| `UI_CORS_ALLOWED_ORIGINS` | `[]` | JSON list of allowed browser origins. CORS is disabled when the list is empty. |
+| `UI_MAX_UPLOAD_MB` | `20` | Maximum size in MiB of an entire HTTP request, including all uploaded files and form data. |
+| `UI_LOAD_LEGACY_PICKLE_TRACES` | `false` | Whether to deserialize persisted pickle traces when the server starts. Enable only for a fully trusted trace directory. |
+
+Uploads whose filenames end in `.dill`, `.pickle`, `.pkl`, `.py`, `.pyc`, or `.pyo` are rejected. Existing workflows that use these formats as uploaded inputs must convert them to a non-executable data format or provide them through another trusted mechanism.
+
+The `/upload` API accepts actual file uploads only; URL and server-path text inputs are rejected before task creation. General Model Implementation requires exactly one uploaded report. Download any report through a trusted process first, then upload it. This removes the API's arbitrary report-fetch entry point; it does not sandbox code generated by an authorized task.
+
+Legacy pickle trace loading is disabled by default because pickle deserialization can execute code. Consequently, after a server restart, an existing trace may still appear in the history list but its saved messages will not be loaded into the Web UI. If compatibility with trusted historical traces is required, opt in explicitly:
+
+```sh
+export UI_LOAD_LEGACY_PICKLE_TRACES=true
+rdagent server_ui --port 19899
+```
+
+Only enable this setting when every file under `UI_TRACE_FOLDER` is trusted and the directory is not writable by untrusted users or services.
+
+Data-science trace share links no longer accept a URL-controlled `log_folder`. A link can preserve the selected trace, but the recipient must have the corresponding log folder configured or select it in the UI.
+
+#### Common Notes
+
+Port `19899` is used in the examples above. Before starting either UI, check whether this port is already occupied. If it is, please change it to another available port.
+
+You can check whether the port is occupied by running:
+
+```sh
+rdagent health_check --no-check-env --no-check-docker
+```
 
 # 🏭 Scenarios
 
@@ -428,6 +550,19 @@ More documents can be found in the **[📖 readthedocs](https://rdagent.readthed
 ![image](https://github.com/user-attachments/assets/28b0488d-a546-4fef-8dc5-563ed64a9b4d)
 
 ## 📊 Benchmark
+- [Agent² RL-Bench: Can LLM Agents Engineer Agentic RL Post-Training?](https://arxiv.org/abs/2604.10547) ([Project Page](https://wanyichen06.github.io/agent2-rlbench/) · [Code](rdagent/scenarios/rl/autorl_bench/README.md))
+```BibTeX
+@misc{chen2026agent2rlbench,
+      title={Agent$^2$ RL-Bench: Can LLM Agents Engineer Agentic RL Post-Training?},
+      author={Wanyi Chen and Xiao Yang and Xu Yang and Tianming Sha and Qizheng Li and Zhuo Wang and Bowen Xian and Fang Kong and Weiqing Liu and Jiang Bian},
+      year={2026},
+      eprint={2604.10547},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2604.10547}
+}
+```
+
 - [Towards Data-Centric Automatic R&D](https://arxiv.org/abs/2404.11276)
 ```BibTeX
 @misc{chen2024datacentric,
@@ -466,6 +601,22 @@ For more detail, please refer to our **[🖥️ Live Demo page](https://rdagent.
 
 ## Deep Application in Diverse Scenarios
 
+- [FT-Dojo: Towards Autonomous LLM Fine-Tuning with Language Agents](https://arxiv.org/abs/2603.01712)
+
+```BibTeX
+@misc{li2026ftdojo,
+  title={FT-Dojo: Towards Autonomous LLM Fine-Tuning with Language Agents},
+  author={Qizheng Li and Yifei Zhang and Xiao Yang and Xu Yang and Zhuo Wang and Weiqing Liu and Jiang Bian},
+  year={2026},
+  eprint={2603.01712},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  url={https://arxiv.org/abs/2603.01712}
+}
+```
+
+FT-Agent, the autonomous LLM fine-tuning scenario from this paper, is available through the [LLM fine-tuning guide](rdagent/app/finetune/llm/README.md).
+
 - [R&D-Agent-Quant: A Multi-Agent Framework for Data-Centric Factors and Model Joint Optimization](https://arxiv.org/abs/2505.15155)
 ```BibTeX
 @misc{li2025rdagentquantmultiagentframeworkdatacentric,
@@ -480,6 +631,18 @@ For more detail, please refer to our **[🖥️ Live Demo page](https://rdagent.
 ```
 ![image](https://github.com/user-attachments/assets/3186f67a-c2f8-4b6b-8bb9-a9b959c13866)
 
+- [Reasoning as Gradient: Scaling MLE Agents Beyond Tree Search](https://arxiv.org/abs/2603.01692)
+
+```BibTeX
+@article{zhang2026reasoning,
+  title={Reasoning as Gradient: Scaling MLE Agents Beyond Tree Search},
+  author={Zhang, Yifei and Yang, Xu and Yang, Xiao and Xian, Bowen and Li, Qizheng and Fang, Shikai and Li, Jingyuan and Wang, Jian and Xu, Mingrui and Liu, Weiqing and others},
+  journal={arXiv preprint arXiv:2603.01692},
+  year={2026}
+}
+```
+
+You can check the detailed execution traces online at [Gome GPT-5 Traces](https://huggingface.co/datasets/amstrongzyf/Gome-GPT5-Traces).
 
 # 🤝 Contributing
 
